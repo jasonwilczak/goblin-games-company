@@ -68,6 +68,21 @@ export const games: Game[] = Object.entries(gameJson)
 
 export const gameAsset = (game: Game, path: string) => asset(`games/${game.slug}`, path);
 
+/**
+ * The game's Steam page with UTM tags, so Steam's traffic report shows which page sent each
+ * visit and wishlist. `campaign` names the page (game-page, press-kit, home); `content` tells
+ * two links on one page apart (demo). Null until steam.url is set.
+ */
+export function steamLink(game: Game, campaign: string, content?: string): string | null {
+  if (!game.steam.url) return null;
+  const url = new URL(game.steam.url);
+  url.searchParams.set('utm_source', 'website');
+  url.searchParams.set('utm_medium', 'button');
+  url.searchParams.set('utm_campaign', campaign);
+  if (content) url.searchParams.set('utm_content', content);
+  return url.href;
+}
+
 const artImages = import.meta.glob<ImageMetadata>('/content/games/*/assets/art/*.{webp,png,jpg}', { eager: true, import: 'default' });
 
 /** The capsule as a 1200px JPEG for link previews (not every app reads WebP there). */

@@ -3,7 +3,7 @@
 import Base from '../../../layouts/Base.astro';
 import Facts from '../../../components/Facts.astro';
 import Credits from '../../../components/Credits.astro';
-import { games, gameAsset, studioAsset, href, inline, fileName, socialImage, studio, studioLinks, type Game } from '../../../lib/content';
+import { games, gameAsset, studioAsset, href, inline, fileName, socialImage, steamLink, studio, studioLinks, type Game } from '../../../lib/content';
 
 export function getStaticPaths() {
   return games.map((game) => ({ params: { slug: game.slug }, props: { game } }));
@@ -11,7 +11,7 @@ export function getStaticPaths() {
 
 const { game } = Astro.props as { game: Game };
 const pageUrl = new URL(href(`games/${game.slug}`), Astro.site).href;
-const steamUrl = game.steam.url;
+const steamUrl = steamLink(game, 'press-kit');
 
 const artNames: Record<string, string> = {
   logo: 'Logo (transparent PNG)',
@@ -32,7 +32,7 @@ const artFiles = Object.entries(game.art).map(([key, path]) => ({
 const extra = [
   { label: 'Status', value: game.status },
   { label: 'Website', value: pageUrl.replace(/^https?:\/\//, ''), url: pageUrl },
-  ...(steamUrl ? [{ label: 'Steam', value: steamUrl.replace(/^https?:\/\//, ''), url: steamUrl }] : []),
+  ...(steamUrl && game.steam.url ? [{ label: 'Steam', value: game.steam.url.replace(/^https?:\/\//, ''), url: steamUrl }] : []),
 ];
 ---
 

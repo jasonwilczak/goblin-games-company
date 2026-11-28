@@ -9,7 +9,7 @@ import Trailer from '../../../components/Trailer.astro';
 import Facts from '../../../components/Facts.astro';
 import Requirements from '../../../components/Requirements.astro';
 import Credits from '../../../components/Credits.astro';
-import { games, gameAsset, href, inline, socialImage, studio, type Game } from '../../../lib/content';
+import { games, gameAsset, href, inline, socialImage, steamLink, studio, type Game } from '../../../lib/content';
 
 export function getStaticPaths() {
   return games.map((game) => ({ params: { slug: game.slug }, props: { game } }));
@@ -17,7 +17,8 @@ export function getStaticPaths() {
 
 const { game } = Astro.props as { game: Game };
 const art = (key: string) => (game.art[key] ? gameAsset(game, game.art[key]) : undefined);
-const demoUrl = game.steam.url && game.steam.demoAppId ? `https://store.steampowered.com/app/${game.steam.demoAppId}/` : null;
+// The demo has no store page of its own: it is the Download Demo button on the game's page.
+const demoUrl = game.steam.demoAppId ? steamLink(game, 'game-page', 'demo') : null;
 ---
 
 <Base
@@ -39,7 +40,7 @@ const demoUrl = game.steam.url && game.steam.demoAppId ? `https://store.steampow
       </h1>
       <p class="tagline">{game.tagline}</p>
       <div class="hero-actions">
-        <SteamButton game={game} class="hero-button" />
+        <SteamButton game={game} campaign="game-page" class="hero-button" />
         <DiscordButton class="hero-button" />
       </div>
       <p class="status small">{game.status}</p>
@@ -114,7 +115,7 @@ const demoUrl = game.steam.url && game.steam.demoAppId ? `https://store.steampow
   </div>
 
   <section class="section wrap cta">
-    <SteamButton game={game} />
+    <SteamButton game={game} campaign="game-page" />
     <DiscordButton />
     <a class="button ghost" href={href(`games/${game.slug}/press`)}>Press kit</a>
   </section>
