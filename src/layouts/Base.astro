@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import bodyFont from '../fonts/AlegreyaSans-Regular.woff2?url';
 import headFont from '../fonts/Cinzel-Variable.woff2?url';
+import gameHeadFont from '../fonts/Metamorphous-Regular.woff2?url';
 import { studio, studioAsset, href } from '../lib/content';
 
 interface Props {
@@ -12,9 +13,11 @@ interface Props {
   imageAlt?: string;
   /** Built URL of a full-page background (a game's page art). */
   background?: string;
+  /** A game's own page: headings in the game's title lettering (.theme-game). */
+  game?: boolean;
 }
 
-const { title, description, image = studioAsset('assets/goblin-logo-1024.png'), imageAlt, background } = Astro.props;
+const { title, description, image = studioAsset('assets/goblin-logo-1024.png'), imageAlt, background, game = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const absolute = (url: string) => new URL(url, Astro.site).href;
 const year = new Date().getFullYear();
@@ -35,7 +38,7 @@ const year = new Date().getFullYear();
     <link rel="apple-touch-icon" href={studioAsset('assets/favicon-180.png')} />
 
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={headFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={game ? gameHeadFont : headFont} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={studio.name} />
@@ -46,7 +49,7 @@ const year = new Date().getFullYear();
     {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body class:list={{ 'theme-game': game }}>
     <a class="skip" href="#main">Skip to content</a>
     {background && <div class="backdrop" style={`--backdrop: url('${background}')`} aria-hidden="true"></div>}
 
