@@ -26,6 +26,12 @@
   font-display: swap;
 }
 @font-face {
+  font-family: 'Metamorphous';
+  src: url('../fonts/Metamorphous-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
   font-family: 'MedievalSharp';
   src: url('../fonts/MedievalSharp-Regular.woff2') format('woff2');
   font-weight: 400;
@@ -46,6 +52,9 @@
   --font-head: 'Cinzel', Georgia, serif;
   --font-title: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
   --font-studio: 'MedievalSharp', 'Cinzel', Georgia, serif;
+  --head-weight: 600;
+  --button-weight: 700;
+  --title-weight: 700;
 
   --gutter: 16px;
   --wide: 1120px;
@@ -57,6 +66,16 @@
 
 @media (min-width: 720px) {
   :root { --gutter: 32px; }
+}
+
+/* A game's own pages set their headings, buttons and labels in the game's title lettering
+   (The Last God: Metamorphous, 2026-11-30). It has one weight, so nothing is bolded. */
+.theme-game {
+  --font-head: 'Metamorphous', 'Cinzel', Georgia, serif;
+  --font-title: 'Metamorphous', 'Cinzel Decorative', Georgia, serif;
+  --head-weight: 400;
+  --button-weight: 400;
+  --title-weight: 400;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -81,7 +100,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 
 h1, h2, h3 {
   font-family: var(--font-head);
-  font-weight: 600;
+  font-weight: var(--head-weight);
   line-height: 1.2;
   letter-spacing: 0.04em;
   margin: 0 0 0.6em;
@@ -125,7 +144,7 @@ strong { font-weight: 700; color: #f2ece2; }
   background: var(--gold);
   color: var(--bg);
   font-family: var(--font-head);
-  font-weight: 700;
+  font-weight: var(--button-weight);
   font-size: 1rem;
   letter-spacing: 0.08em;
   text-decoration: none;

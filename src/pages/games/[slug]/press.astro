@@ -41,6 +41,7 @@ const extra = [
   description={`Fact sheet, descriptions, screenshots and logos for ${game.title}.`}
   image={await socialImage(game)}
   imageAlt={game.title}
+  game
 >
   <a slot="nav" class="nav-link" href={href(`games/${game.slug}`)}>{game.title}</a>
 
@@ -132,7 +133,7 @@ const extra = [
     text-decoration: none;
   }
   .top { padding-top: 120px; }
-  .title { font-family: var(--font-title); font-weight: 700; font-size: clamp(2.2rem, 9vw, 4.2rem); margin-bottom: 0.2em; }
+  .title { font-family: var(--font-title); font-weight: var(--title-weight); font-size: clamp(2.2rem, 9vw, 4.2rem); margin-bottom: 0.2em; }
   .lead { font-family: var(--font-head); font-size: clamp(1.05rem, 3vw, 1.3rem); color: var(--soft); }
   h3 { margin-top: 1.6em; }
 

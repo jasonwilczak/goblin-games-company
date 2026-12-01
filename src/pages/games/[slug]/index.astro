@@ -27,6 +27,7 @@ const demoUrl = game.steam.demoAppId ? steamLink(game, 'game-page', 'demo') : nu
   image={await socialImage(game)}
   imageAlt={game.title}
   background={art('background')}
+  game
 >
   <a slot="nav" class="nav-link" href={href(`games/${game.slug}/press`)}>Press kit</a>
 
@@ -36,7 +37,7 @@ const demoUrl = game.steam.demoAppId ? steamLink(game, 'game-page', 'demo') : nu
     </div>
     <div class="hero-content wrap">
       <h1>
-        {art('logo') ? <img class="logo" src={art('logo')} alt={game.title} width="1280" height="224" /> : game.title}
+        {art('logo') ? <img class="logo" src={art('logo')} alt={game.title} width="1280" height="193" /> : game.title}
       </h1>
       <p class="tagline">{game.tagline}</p>
       <div class="hero-actions">

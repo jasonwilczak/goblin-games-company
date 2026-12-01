@@ -54,8 +54,9 @@ roguelite survivors-like coming to Steam. Content comes from the game's own repo
 - **Fonts** (all SIL OFL, licences included in `content/fonts/`; self-host them, no Google Fonts
   call):
   - **MedievalSharp** for the studio name "Goblin Games";
-  - **Cinzel Decorative** for game titles;
-  - **Cinzel** for headings;
+  - **Cinzel Decorative** for game titles and **Cinzel** for headings on the studio's pages;
+  - on a game's own pages (`Base` with `game`, the `.theme-game` class), the game's title
+    lettering: **Metamorphous** for The Last God (2026-11-30), one weight, never bolded;
   - **Alegreya Sans** for body text.
 - **Mood:** dark, ash and gold, restrained. Big art, little chrome, generous spacing. No stock
   icons or emoji.
